@@ -1,0 +1,15 @@
+# Data and outputs (never commit patient/clinical data)
+inputs/
+results/
+logs/
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.rds
+*.RData
+*.gz
+._*
+*.bak*
+.Rhistory
+.DS_Store
