@@ -1,0 +1,10 @@
+{
+  "title": "CPG_NSCLC_RNAseq: tumor RNA-seq analysis code for urinary CPG in never-smoker NSCLC",
+  "description": "R/Slurm pipeline (DESeq2 + fgsea) relating tumor gene expression to urinary 27-nor-5β-cholestane-3α,7α,12α,24R,25S-pentol glucuronide (CPG) in non-small cell lung cancer. Produces the data for Supplementary Figures S3–S5 of the manuscript submitted to Biomarker Research. RNA-seq data: NCBI GEO GSE344573.",
+  "upload_type": "software",
+  "license": "MIT",
+  "keywords": ["NSCLC", "never-smokers", "urinary biomarker", "CPG", "RNA-seq", "DESeq2", "GSEA", "fgsea", "xenobiotic metabolism", "AhR"],
+  "related_identifiers": [
+    {"identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE344573", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}
