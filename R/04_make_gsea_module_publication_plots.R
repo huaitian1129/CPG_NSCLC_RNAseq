@@ -367,11 +367,8 @@ make_module_plots <- function() {
 
   group_col <- if (nzchar(group_col_arg)) group_col_arg else choose_col(
     dt,
-    candidates = c(
-      "CPG_group", "NCP_CPG_group", "NCP.CPG.group", "NCP_group",
-      "tumor_NCP_group", "tumors_NCP_group", "NCP_CPG_high_low", "high_low"
-    ),
-    regex = "CPG.*group|NCP.*group|group"
+    candidates = c("CPG_group", "high_low"),
+    regex = "CPG.*group|group"
   )
   if (is.na(group_col) || !(group_col %in% names(dt))) {
     for (nm in names(dt)) {
@@ -385,8 +382,8 @@ make_module_plots <- function() {
 
   cpg_col <- if (nzchar(cpg_col_arg)) cpg_col_arg else choose_col(
     dt,
-    candidates = c("CPG_value", "CPG", "NCP_CPG", "NCP.CPG", "NCP_CPG_value", "NCP_CPG_ratio", "NCP"),
-    regex = "CPG|NCP",
+    candidates = c("CPG_value", "CPG"),
+    regex = "CPG",
     numeric_only = TRUE
   )
   smoking_col <- if (nzchar(smoking_col_arg)) smoking_col_arg else choose_col(
