@@ -33,7 +33,7 @@ Rscript --vanilla R/00_build_inputs.R \
   --expr_xlsx MASTER_RNA_SEQ.xlsx --meta_xlsx UMD_Lung_NexGenList.xlsx --outdir inputs/rnaseq
 
 Rscript --vanilla R/01_prepare_counts_metadata.R --project_dir . \
-  --outdir results/rnaseq_cpg_deseq2 --sample_col GENEID --tissue_col 'T/NT' --cpg_col NCP \
+  --outdir results/rnaseq_cpg_deseq2 --sample_col GENEID --tissue_col 'T/NT' \
   --smoking_col 'SMOKING (0= NSK, 1 = FORMER 2 = CURRENT)' --stage_col Stage --project_col 'Project ID'
 
 Rscript --vanilla R/02_run_deseq2_cpg_analysis.R --project_dir . \
@@ -57,12 +57,15 @@ sbatch sbatch/04_make_gsea_module_publication_plots.sbatch
 
 Key outputs:
 
-- `results/rnaseq_cpg_deseq2/GSEA/tumors_highNCP_vs_lowNCP.GSEA_fgsea.tsv` (Figure S3)
-- `results/rnaseq_cpg_deseq2/GSEA/tumors_continuous_NCP.GSEA_fgsea.tsv` (Figure S4)
+- `results/rnaseq_cpg_deseq2/GSEA/tumors_highCPG_vs_lowCPG.GSEA_fgsea.tsv` (Figure S3)
+- `results/rnaseq_cpg_deseq2/GSEA/tumors_continuous_CPG.GSEA_fgsea.tsv` (Figure S4)
 - `results/rnaseq_cpg_deseq2/final_summary/`
 - `results/rnaseq_cpg_deseq2/plots_publication/`
 
-In the metadata, `NCP` is the urinary CPG measurement.
+The metadata preparation script prefers the `CPG` heading and also accepts the
+legacy `NCP` heading. Use `--cpg_col` to specify another heading.
+When rerunning the updated pipeline, use a fresh results directory so summaries
+and plots do not pick up both old and renamed analysis files.
 
 ## Software
 

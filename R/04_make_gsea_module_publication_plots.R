@@ -322,7 +322,7 @@ plot_module_scatter <- function(d, x_col, x_label, pdf_file, analysis_label) {
       x = x_label,
       y = "AHR/CYP xenobiotic module score",
       fill = "Smoking",
-      title = "AHR/CYP xenobiotic module score versus NCP/CPG",
+      title = "AHR/CYP xenobiotic module score versus CPG",
       subtitle = analysis_label
     ) +
     theme_classic(base_size = 13) +
@@ -385,8 +385,8 @@ make_module_plots <- function() {
 
   cpg_col <- if (nzchar(cpg_col_arg)) cpg_col_arg else choose_col(
     dt,
-    candidates = c("NCP_CPG", "NCP.CPG", "NCP_CPG_value", "NCP_CPG_ratio", "CPG", "NCP", "CPG_value"),
-    regex = "NCP.*CPG|CPG.*NCP|NCP|CPG",
+    candidates = c("CPG_value", "CPG", "NCP_CPG", "NCP.CPG", "NCP_CPG_value", "NCP_CPG_ratio", "NCP"),
+    regex = "CPG|NCP",
     numeric_only = TRUE
   )
   smoking_col <- if (nzchar(smoking_col_arg)) smoking_col_arg else choose_col(
@@ -453,9 +453,9 @@ make_module_plots <- function() {
                  size = 3.8, label.size = 0.25, fill = "white") +
         scale_fill_manual(values = c("low" = "#F8766D", "high" = "#00BFC4"), guide = "none") +
         labs(
-          x = "Tumor NCP/CPG group",
+          x = "Tumor CPG group",
           y = "AHR/CYP xenobiotic module score",
-          title = "AHR/CYP xenobiotic module score by tumor NCP/CPG group"
+          title = "AHR/CYP xenobiotic module score by tumor CPG group"
         ) +
         theme_classic(base_size = 13) +
         theme(plot.title = element_text(face = "bold", hjust = 0.5))
@@ -476,7 +476,7 @@ make_module_plots <- function() {
     warning("Could not identify low/high group column. Use --group-col.")
   }
 
-  # Scatter plots: module score versus continuous NCP/CPG value.
+  # Scatter plots: module score versus continuous CPG value.
   if (!is.na(cpg_col) && cpg_col %in% names(dt)) {
     d <- copy(dt)
     d[, cpg_value := as.numeric(get(cpg_col))]
@@ -504,7 +504,7 @@ make_module_plots <- function() {
       stats_list[[length(stats_list) + 1L]] <- plot_module_scatter(
         d,
         x_col = "cpg_value",
-        x_label = "NCP/CPG value",
+        x_label = "CPG value",
         pdf_file = pdf_file,
         analysis_label = "Overall linear fit; missing smoking status excluded"
       )
@@ -515,7 +515,7 @@ make_module_plots <- function() {
       stats_list[[length(stats_list) + 1L]] <- plot_module_scatter(
         d_log,
         x_col = "log1p_cpg_value",
-        x_label = "log1p(NCP/CPG value)",
+        x_label = "log1p(CPG value)",
         pdf_file = pdf_file2,
         analysis_label = "Overall linear fit on log1p scale; missing smoking status excluded"
       )
@@ -523,10 +523,10 @@ make_module_plots <- function() {
       lm_stats_dt <- rbindlist(Filter(Negate(is.null), stats_list), use.names = TRUE, fill = TRUE)
       fwrite(lm_stats_dt, file.path(module_dir, "tumors_AHR_CYP_module_vs_CPG.linear_model_R2.tsv"), sep = "\t")
     } else {
-      warning("Not enough complete samples for NCP/CPG scatter plots after filtering missing values.")
+      warning("Not enough complete samples for CPG scatter plots after filtering missing values.")
     }
   } else {
-    warning("Could not identify continuous NCP/CPG column. Use --cpg-col.")
+    warning("Could not identify continuous CPG column. Use --cpg-col.")
   }
 
   invisible(TRUE)

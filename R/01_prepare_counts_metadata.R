@@ -13,7 +13,7 @@ parse_args <- function(x) {
     outdir = "results/rnaseq_cpg_deseq2",
     sample_col = "GENEID",
     tissue_col = "T/NT",
-    cpg_col = "NCP",
+    cpg_col = NULL,
     smoking_col = "SMOKING (0= NSK, 1 = FORMER 2 = CURRENT)",
     stage_col = "Stage",
     project_col = "Project ID",
@@ -233,7 +233,7 @@ make_safe_factor <- function(x) {
 
 add_analysis_metadata <- function(meta_dt, args) {
   if (!(args$tissue_col %in% names(meta_dt))) stop("Tissue column not found: ", args$tissue_col)
-  if (!(args$cpg_col %in% names(meta_dt))) stop("CPG/NCP column not found: ", args$cpg_col)
+  if (!(args$cpg_col %in% names(meta_dt))) stop("CPG column not found: ", args$cpg_col)
 
   tissue_raw <- toupper(trimws(as.character(meta_dt[[args$tissue_col]])))
   tissue_raw[tissue_raw %in% c("", "NA", "N/A")] <- NA_character_
@@ -336,6 +336,13 @@ meta_raw <- read_any_table(meta_path)
 expr_pre <- prepare_expression_dt(expr_raw, args)
 expr_dt <- expr_pre$dt
 meta_dt <- prepare_metadata_dt(meta_raw, args)
+if (is.null(args$cpg_col)) {
+  args$cpg_col <- "CPG"
+  if (!("CPG" %in% names(meta_dt)) && "NCP" %in% names(meta_dt)) {
+    args$cpg_col <- "NCP"
+    message2("Using legacy metadata column '", args$cpg_col, "' for CPG.")
+  }
+}
 meta_dt <- add_analysis_metadata(meta_dt, args)
 
 expr_samples <- setdiff(names(expr_dt), "Gene_Symbol")

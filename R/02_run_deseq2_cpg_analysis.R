@@ -248,7 +248,7 @@ run_deseq_continuous <- function(counts, meta, sample_ids, analysis_name, numeri
 
 make_gene_sets <- function() {
   # Built-in targeted pathways. These are always available and are sufficient for
-  # the NCP/CPG, tobacco-response, AhR/CYP, NRF2, xenobiotic, and inflammation questions.
+  # the CPG, tobacco-response, AhR/CYP, NRF2, xenobiotic, and inflammation questions.
   custom <- list(
     AHR_CYP_XENOBIOTIC_CORE = c("AHR", "AHRR", "ARNT", "CYP1A1", "CYP1B1", "CYP1A2", "NQO1", "ALDH3A1", "UGT1A6", "UGT1A7", "UGT1A9", "TIPARP"),
     CYP1A1_CYP1B1_AHR_AXIS = c("CYP1A1", "CYP1B1", "AHR", "AHRR", "ARNT", "TIPARP", "NQO1", "ALDH3A1"),
@@ -490,7 +490,7 @@ make_basic_plots <- function(score_dt, outdir) {
         geom_point(size = 2) +
         geom_smooth(method = "lm", se = TRUE) +
         theme_bw(base_size = 11) +
-        labs(x = "NCP/CPG value", y = "AHR/CYP xenobiotic module score", color = "Smoking")
+        labs(x = "CPG value", y = "AHR/CYP xenobiotic module score", color = "Smoking")
       ggsave(file.path(outdir, "tumors_AHR_CYP_module_vs_CPG.pdf"), p, width = 6.5, height = 5)
     }
   }
@@ -502,7 +502,7 @@ make_basic_plots <- function(score_dt, outdir) {
         geom_boxplot(outlier.shape = NA) +
         geom_jitter(width = 0.15, size = 1.8) +
         theme_bw(base_size = 11) +
-        labs(x = "Tumor NCP/CPG group", y = "AHR/CYP xenobiotic module score") +
+        labs(x = "Tumor CPG group", y = "AHR/CYP xenobiotic module score") +
         guides(fill = "none")
       ggsave(file.path(outdir, "tumors_AHR_CYP_module_by_CPG_group.pdf"), p, width = 5.5, height = 5)
     }
@@ -593,7 +593,7 @@ summary_list[[length(summary_list) + 1L]] <- run_deseq_group(
   counts = counts_f,
   meta = meta,
   sample_ids = tumor_highlow_samples,
-  analysis_name = "tumors_highNCP_vs_lowNCP",
+  analysis_name = "tumors_highCPG_vs_lowCPG",
   group_col = "CPG_group",
   level_a = "high",
   level_b = "low",
@@ -606,7 +606,7 @@ summary_list[[length(summary_list) + 1L]] <- run_deseq_continuous(
   counts = counts_f,
   meta = meta,
   sample_ids = tumor_samples,
-  analysis_name = "tumors_continuous_NCP",
+  analysis_name = "tumors_continuous_CPG",
   numeric_col = "CPG_z",
   coefficient_name = "CPG_z",
   design_candidates = designs_cont,
@@ -631,7 +631,7 @@ summary_list[[length(summary_list) + 1L]] <- run_deseq_group(
   counts = counts_f,
   meta = meta,
   sample_ids = never_tumor_samples,
-  analysis_name = "neverSmoker_tumors_highNCP_vs_lowNCP",
+  analysis_name = "neverSmoker_tumors_highCPG_vs_lowCPG",
   group_col = "CPG_group",
   level_a = "high",
   level_b = "low",
@@ -644,7 +644,7 @@ summary_list[[length(summary_list) + 1L]] <- run_deseq_group(
   counts = counts_f,
   meta = meta,
   sample_ids = never_high_tumor_vs_normal_samples,
-  analysis_name = "neverSmoker_highNCP_tumor_vs_neverSmoker_normal",
+  analysis_name = "neverSmoker_highCPG_tumor_vs_neverSmoker_normal",
   group_col = "never_high_CPG_tumor_case",
   level_a = "high_CPG_tumor",
   level_b = "normal",

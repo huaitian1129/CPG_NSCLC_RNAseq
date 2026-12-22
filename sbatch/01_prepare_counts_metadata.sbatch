@@ -38,7 +38,6 @@ Rscript --vanilla R/01_prepare_counts_metadata.R \
   --outdir results/rnaseq_cpg_deseq2 \
   --sample_col GENEID \
   --tissue_col 'T/NT' \
-  --cpg_col NCP \
   --smoking_col 'SMOKING (0= NSK, 1 = FORMER 2 = CURRENT)' \
   --stage_col Stage \
   --project_col 'Project ID' \
